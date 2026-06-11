@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Firearm Build Guides — AR-15, Pistols, Shotgun &amp; Precision Rifle | Chambered</title>
+<meta name="description" content="Step-by-step educational build guides: AR-15, striker-fired and 1911 pistols, pump shotgun, and bolt-action precision rifle — tools, safety, and assembly explained, with legal notes per state." />
+<link rel="canonical" href="https://chambered.info/guides/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Chambered" />
+<meta property="og:title" content="Firearm Build Guides — AR-15, Pistols, Shotgun &amp; Precision Rifle | Chambered" />
+<meta property="og:description" content="Step-by-step educational build guides: AR-15, striker-fired and 1911 pistols, pump shotgun, and bolt-action precision rifle — tools, safety, and assembly explained, with legal notes per state." />
+<meta property="og:url" content="https://chambered.info/guides/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Firearm Build Guides","description":"Step-by-step educational build guides: AR-15, striker-fired and 1911 pistols, pump shotgun, and bolt-action precision rifle — tools, safety, and assembly explained, with legal notes per state.","url":"https://chambered.info/guides/"}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0c0e12;--panel:rgba(20,23,29,.7);--border:rgba(0,212,184,.18);--teal:#00d4b8;--glow:rgba(0,212,184,.35);--red:#ff5a5a;--text:#e4e7ec;--muted:#8a92a0}
+body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;
+background-image:radial-gradient(circle at 50% -10%,rgba(0,212,184,.06),transparent 55%),linear-gradient(rgba(0,212,184,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,184,.025) 1px,transparent 1px);background-size:100% 100%,30px 30px,30px 30px}
+h1,h2,h3,.brand{font-family:'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:1px;line-height:1.25}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.header{background:rgba(20,24,29,.9);border-bottom:2px solid var(--teal);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.header-in,.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.header-in{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-size:1.4rem;color:var(--teal);font-weight:700}
+.header nav a{color:var(--muted);margin-left:1.25rem;font-size:.95rem}
+.wrap{padding-top:2rem;padding-bottom:4rem}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:1.25rem}
+.crumbs a{color:var(--muted)}.crumbs span{margin:0 .4rem;color:var(--muted)}.crumbs .here{color:var(--text)}
+h1{font-size:2rem;color:#fff;margin-bottom:.5rem}
+.lead{color:var(--muted);font-size:1.05rem;margin-bottom:1.5rem;max-width:65ch}
+h2{font-size:1.25rem;color:var(--teal);margin:2.25rem 0 .85rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+h3{font-size:1.02rem;color:#fff;margin:1.4rem 0 .4rem}
+p{margin-bottom:1rem;max-width:70ch}
+ul,ol{margin:0 0 1rem 1.25rem}li{margin-bottom:.4rem}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.note{border-left:3px solid var(--teal)}
+.warn{border-left:3px solid var(--red)}
+.tag{display:inline-block;font-family:'Chakra Petch',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;padding:.2rem .55rem;border-radius:6px;margin:.2rem .35rem .2rem 0;border:1px solid var(--border);color:var(--muted)}
+.tag.on{color:var(--red);border-color:rgba(255,90,90,.4)}
+.tag.off{color:var(--teal);border-color:rgba(0,212,184,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.grid a{display:block;padding:.55rem .7rem;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:.92rem}
+.topics{list-style:none;margin-left:0}
+.topics li{padding:.7rem 0;border-bottom:1px solid var(--border)}
+.topics .t{color:#fff;font-weight:600}
+.topics .links{font-size:.85rem;margin-top:.2rem}
+.topics .links a{margin-right:1rem}
+.cta{display:inline-block;background:var(--teal);color:#05221e;font-family:'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:1px;font-weight:700;padding:.7rem 1.3rem;border-radius:8px;margin:.5rem 0}
+.cta:hover{text-decoration:none;box-shadow:0 0 18px var(--glow)}
+.step{margin-bottom:1rem}.step .does{color:var(--muted)}.step .mistake{color:var(--red);font-size:.92rem}
+.muted{color:var(--muted)}
+footer{border-top:1px solid var(--border);margin-top:3rem;padding:1.5rem 0;color:var(--muted);font-size:.85rem}
+footer a{color:var(--muted)}
+.disclaimer{font-size:.8rem;color:var(--muted);margin-top:1.5rem;font-style:italic}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+<a href="/" class="brand">🔫 Chambered</a>
+<nav><a href="/laws/">State Laws</a><a href="/guides/">Build Guides</a><a href="/">Compliance Tool</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span class="here">Build Guides</span></nav>
+
+<h1>Firearm Build Guides</h1>
+<p class="lead">Educational, step-by-step walkthroughs of how common firearm platforms are built and how they work — written for responsible owners. Each guide includes tools, safety procedure, and a legal note. Always verify configuration rules in your <a href="/laws/">state</a> first.</p>
+<div class="panel"><h3 style="margin-top:0"><a href="/guides/ar-15-build-guide/">AR-15 Build Guide</a></h3><p class="muted" style="margin-bottom:0">A complete walkthrough of assembling an AR-15 from a stripped lower receiver and stripped upper. This is the most common home build in America and a great way to understand how the…</p></div><div class="panel"><h3 style="margin-top:0"><a href="/guides/9mm-striker-pistol-glock-pattern/">9mm Striker Pistol (Glock-pattern)</a></h3><p class="muted" style="margin-bottom:0">A complete walkthrough of assembling a polymer striker-fired 9mm pistol — the Glock-pattern platform that defines the most popular handgun caliber in America — from a frame, a slid…</p></div><div class="panel"><h3 style="margin-top:0"><a href="/guides/45-40-striker-pistol-glock-pattern/">.45 / .40 Striker Pistol (Glock-pattern)</a></h3><p class="muted" style="margin-bottom:0">A complete walkthrough of assembling a polymer striker-fired pistol in the two big-bore service calibers — .45 ACP (Glock 21/30 pattern) and .40 S&amp;W (Glock 22/23 pattern) — from a …</p></div><div class="panel"><h3 style="margin-top:0"><a href="/guides/1911-45-acp-hammer-fired-hand-fitted/">1911 .45 ACP (hammer-fired, hand-fitted)</a></h3><p class="muted" style="margin-bottom:0">A walkthrough of assembling the gun that defined .45 ACP — John Browning’s 1911. Unlike a drop-together polymer striker pistol, the 1911 is an all-steel, hammer-fired, single-actio…</p></div><div class="panel"><h3 style="margin-top:0"><a href="/guides/pump-action-12-gauge-shotgun/">Pump-Action 12-Gauge Shotgun</a></h3><p class="muted" style="margin-bottom:0">A walkthrough of assembling and configuring a pump-action 12-gauge shotgun — the Mossberg 500/590 and Remington 870 family that has served homeowners, hunters, and police for gener…</p></div><div class="panel"><h3 style="margin-top:0"><a href="/guides/bolt-action-precision-rifle/">Bolt-Action Precision Rifle</a></h3><p class="muted" style="margin-bottom:0">A walkthrough of building a bolt-action precision rifle — dropping a barreled action into a chassis or stock, setting the trigger and feeding, and mounting glass so it actually hit…</p></div>
+<h2>State firearm laws</h2>
+<p>Building or configuring a firearm? Check the rules first: <a href="/laws/">Gun laws by state →</a></p>
+
+<p class="disclaimer">Chambered provides educational information and links to official sources — not legal advice. Firearm laws change frequently and vary by state and locality. Always verify the current law in your jurisdiction with the official sources linked above before acting.</p>
+</main>
+<footer><div class="header-in" style="height:auto;flex-wrap:wrap;gap:.5rem">
+<span>© Chambered — Firearm laws, compliance &amp; build education.</span>
+<span><a href="/laws/">All State Laws</a> · <a href="/guides/">All Build Guides</a> · <a href="/">Interactive Tool</a></span>
+</div></footer>
+</body>
+</html>
