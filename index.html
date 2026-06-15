@@ -289,6 +289,13 @@
         .edu-tab { padding: 0.55rem 1rem; cursor: pointer; color: var(--text-muted); font-family: 'Chakra Petch', sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; background: none; }
         .edu-tab:hover { color: var(--olive-main); }
         .edu-tab.active { color: var(--olive-main); border-bottom-color: var(--olive-main); }
+        .vote-hero { text-align: center; max-width: 760px; margin: 0 auto 2rem; }
+        .vote-hero h2 { font-family: 'Inter Tight', sans-serif; font-size: 2rem; margin-bottom: 0.75rem; }
+        .vote-hero p { color: var(--text-muted); line-height: 1.6; }
+        .vote-disclaimer { max-width: 760px; margin: 0 auto 1.75rem; padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--text-muted); background: rgba(0,212,184,0.05); border: 1px solid var(--panel-border); border-radius: 6px; text-align: center; }
+        .vote-blurb { color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.55; }
+        .vote-tool { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 10px; padding: 1.5rem; min-height: 360px; }
+        .vote-tool-embed { min-height: 280px; }
         .search-results { position: absolute; top: 100%; left: 0; right: 0; background: rgba(20,24,29,0.97); border: 1px solid var(--panel-border); border-radius: 0 0 8px 8px; max-height: 400px; overflow-y: auto; z-index: 50; backdrop-filter: blur(10px); }
         .search-result-item { padding: 0.8rem 1rem; cursor: pointer; border-bottom: 1px solid rgba(0,212,184,0.1); transition: background 0.15s; }
         .search-result-item:hover { background: rgba(0,212,184,0.1); }
@@ -4342,7 +4349,8 @@
                         React.createElement('a', { onClick: () => setActivePage('updates') }, 'Law Updates'),
                         React.createElement('a', { onClick: () => setActivePage('education') }, 'Glossary & Guides'),
                         React.createElement('a', { onClick: () => setActivePage('faq') }, 'FAQ'),
-                        React.createElement('a', { onClick: () => setActivePage('matrix') }, 'Compatibility Matrix')
+                        React.createElement('a', { onClick: () => setActivePage('matrix') }, 'Compatibility Matrix'),
+                        React.createElement('a', { onClick: () => setActivePage('vote') }, 'Voter Registration')
                     ),
                     React.createElement('div', { className: 'footer-col' },
                         React.createElement('h4', null, 'Legal'),
@@ -4497,6 +4505,53 @@
                     )));
         }
 
+        function injectVoteTool(container, tool) {
+            if (!container || container.dataset.injected) return;
+            container.dataset.injected = '1';
+            const s = document.createElement('script');
+            s.src = 'https://tools.vote.online/embed.min.js';
+            s.setAttribute('data-tool', tool);
+            s.async = true;
+            container.appendChild(s);
+        }
+
+        function VotePage() {
+            const tools = [
+                { id: 'register-to-vote', label: 'Register to Vote', icon: '\u{1F5F3}️', blurb: 'Start a new voter registration or update your existing one. The tool below walks you through your state’s process and points you to the official next steps.' },
+                { id: 'check-your-registration', label: 'Check Registration', icon: '✅', blurb: 'Already registered? Confirm that your registration is active and your information is current before the next deadline.' },
+                { id: 'get-election-reminders', label: 'Election Reminders', icon: '\u{1F514}', blurb: 'Sign up for reminders so you never miss a registration deadline or an election day in your area.' },
+                { id: 'pledge-to-register', label: 'Pledge to Register', icon: '✍️', blurb: 'Not eligible yet, or not ready to register today? Take the pledge and get a nudge when it’s time.' },
+            ];
+            const [active, setActive] = useState(tools[0].id);
+            const refs = useRef({});
+
+            useEffect(() => { injectVoteTool(refs.current[active], active); }, [active]);
+
+            return React.createElement('div', { className: 'main-container' },
+                React.createElement('div', { className: 'vote-hero' },
+                    React.createElement('h2', null, '\u{1F5F3}️ Voter Registration'),
+                    React.createElement('p', null, 'Responsible firearm ownership and active citizenship go hand in hand. Use the nonpartisan tools below to register to vote, check your registration, get election reminders, or pledge to register — right from this page.')),
+                React.createElement('div', { className: 'vote-disclaimer' },
+                    'These tools are provided by vote.online and are nonpartisan. Chambered does not endorse any party or candidate and does not collect the information you enter.'),
+                React.createElement('div', { className: 'edu-tabs', style: { maxWidth: '760px', margin: '0 auto 1.5rem' } },
+                    tools.map(t => React.createElement('button', {
+                        key: t.id,
+                        className: 'edu-tab' + (active === t.id ? ' active' : ''),
+                        onClick: () => setActive(t.id)
+                    }, t.icon + ' ' + t.label))),
+                React.createElement('div', { style: { maxWidth: '760px', margin: '0 auto' } },
+                    tools.map(t => React.createElement('div', {
+                        key: t.id,
+                        className: 'vote-tool',
+                        style: { display: active === t.id ? 'block' : 'none' }
+                    },
+                        React.createElement('p', { className: 'vote-blurb' }, t.blurb),
+                        React.createElement('div', {
+                            className: 'vote-tool-embed',
+                            ref: el => { refs.current[t.id] = el; }
+                        })))));
+        }
+
         function AboutPage({ setActivePage }) {
             const pillar = (icon, title, body) => React.createElement('div', { className: 'about-pillar' },
                 React.createElement('div', { className: 'about-pillar-icon' }, icon),
@@ -4555,6 +4610,7 @@
                             React.createElement('a', { className: `nav-link ${activePage === 'home' ? 'active' : ''}`, onClick: () => setActivePage('home') }, 'Home'),
                             React.createElement('a', { className: `nav-link ${(activePage === 'building' || activePage === 'builder' || activePage === 'buildguide') ? 'active' : ''}`, onClick: () => setActivePage('building') }, 'Building'),
                             React.createElement('a', { className: `nav-link ${activePage === 'education' ? 'active' : ''}`, onClick: () => setActivePage('education') }, 'Education'),
+                            React.createElement('a', { className: `nav-link ${activePage === 'vote' ? 'active' : ''}`, onClick: () => setActivePage('vote') }, 'Vote'),
                             React.createElement('a', { className: `nav-link ${activePage === 'updates' ? 'active' : ''}`, onClick: () => setActivePage('updates') }, 'Updates'),
                             React.createElement('a', { className: `nav-link ${activePage === 'profile' ? 'active' : ''}`, onClick: () => setActivePage('profile') }, 'Profile'),
                             isAdmin(user) && React.createElement('a', { className: `nav-link ${activePage === 'admin' ? 'active' : ''}`, onClick: () => setActivePage('admin') }, '🛠️ Admin')
@@ -5896,6 +5952,7 @@
                     case 'matrix':
                         return React.createElement(EduPage, { location: userLocation, onGoLegal: () => setActivePage('compliance'), onOpenLocation: () => setLocModalOpen(true), onReport: openReport });
                     case 'buildguide': return React.createElement(BuildGuidePage, { onGoLegal: () => setActivePage('compliance') });
+                    case 'vote': return React.createElement(VotePage);
                     case 'privacy': return React.createElement(PrivacyPage);
                     case 'disclosure': return React.createElement(AffiliateDisclosurePage);
                     case 'editorial': return React.createElement(EditorialStandardsPage);
